@@ -18,7 +18,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Global 30m seamless super-resolution and variable-rate imagery app based on iROBOT2.">
+  <meta name="description" content="GeoWeave Landsat–MODIS reconstruction with RelyFusion and DINOv3 object segmentation.">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,8 +31,18 @@
 
   <title>GeoWeave</title>
   <link rel="manifest" href="manifest.json">
+  
+  <style>
+    #boot-loading{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 35%,#162b40,#080e16 70%);color:#edf4fb;font:16px "Segoe UI","Microsoft YaHei",sans-serif}
+    #boot-loading h1{font-size:25px;margin:24px 0 8px}#boot-loading p{font-size:13px;line-height:1.8;color:#9fb4c7;margin:6px 24px}
+    .boot-orbit{width:60px;height:60px;margin:auto;border:1px solid #4c6b84;border-top:2px solid #a5eee0;border-radius:50%;animation:boot-spin 1.3s linear infinite}@keyframes boot-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.boot-orbit{animation:none}}
+  </style>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+  <div id="boot-loading" role="status" aria-live="polite"><div class="boot-orbit"></div><h1>Global Fusion Console</h1><p>正在加载球体界面…</p><p>首次打开需要下载界面资源。DINOv3 模型会在开始预测时按需加载。</p></div>
+  <script>window.addEventListener('flutter-first-frame',function(){document.getElementById('boot-loading')?.remove();},{once:true});</script>
+
+  <script src="pages-boot.js"></script>
 </body>
 </html>
