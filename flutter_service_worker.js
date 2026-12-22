@@ -5,11 +5,14 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
   const url = new URL(req.url);
-  if (url.pathname === new URL('gee-connect.html', self.registration.scope).pathname) return;
-  if (req.mode !== 'navigate' && !['worker','sharedworker'].includes(req.destination)) return;
+  const popup = url.pathname === new URL('gee-connect.html', self.registration.scope).pathname;
+  const worker = ['worker','sharedworker'].includes(req.destination);
+  const isolate = !popup && (req.mode === 'navigate' || worker);
+  // Pages serves stable filenames. Revalidate app files, not model or imagery data.
+  if (!isolate && !/\.(?:html|m?js|css|wasm|json|bin)$/.test(url.pathname)) return;
   event.respondWith((async () => {
-    const res = await fetch(req);
-    if (!res.ok || res.redirected) return res;
+    const res = await fetch(req, {cache: 'no-cache'});
+    if (!isolate || !res.ok || res.redirected) return res;
     const headers = new Headers(res.headers);
     headers.set('Cross-Origin-Opener-Policy', 'same-origin');
     headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
